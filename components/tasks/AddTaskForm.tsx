@@ -1,6 +1,5 @@
 'use client';
 import { NewTask } from '@/types/types';
-import React from 'react'
 import { useForm } from "react-hook-form";
 import Filed from '../forms/Filed';
 import SubmitButton from '../forms/SubmitButton';
