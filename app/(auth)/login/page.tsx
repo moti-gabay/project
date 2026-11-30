@@ -1,8 +1,12 @@
 import LoginForm from '@/components/forms/LoginForm'
-import React from 'react'
+import { safeNext } from '@/lib/redircts'
+import React, { Suspense } from 'react'
 
-export default function LogIn() {
+export default async function LogIn({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   return (
-    <LoginForm />
+    // <LoginForm next={next ?? null} />
+    <Suspense>
+      <LoginForm  />
+    </Suspense>
   )
 }

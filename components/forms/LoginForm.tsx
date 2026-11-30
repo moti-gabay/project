@@ -20,13 +20,10 @@ function LoginForm() {
         console.log(values);
         try {
             const res = await login(values);
-
             console.log(res);
-
-            router.push('/tasks')
+            router.replace("/tasks")
         } catch (error) {
             console.log(error);
-
         }
     }
 
@@ -38,7 +35,6 @@ function LoginForm() {
                 <Filed type="password" {...register('password')} label="Password" name="password" style="w-full rounded-lg border px-3 py-2" />
                 <SubmitButton>Send</SubmitButton>
             </form>
-
             <Link href={"/register"}>to Register</Link>
         </div>
     )
