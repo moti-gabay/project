@@ -13,6 +13,7 @@ export type Task = {
     title: string;
     done: boolean;
     userId: string
+    createdAt: string
 }
 
 export type NewTask = Pick<Task, "title">;

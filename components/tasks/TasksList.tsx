@@ -6,12 +6,8 @@ import AddTaskForm from './AddTaskForm';
 async function TasksList() {
     const user = await requireUser("/tasks");
     const tasks = await getMyTasks();
-    console.log("user ",user);
-    console.log("tasks ",tasks);
-    
-
-
-    return (
+   
+   return (
         <div>
             <h1 className='text-xl font-bold'>
                 {user?.name}'s Tasks

@@ -26,6 +26,8 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
             headers: { 'Content-Type': "application/json", ...options.headers }
         });
     } catch (error) {
+        console.log(error);
+        
         throw new ApiError(0, "Nekork Error")
     }
 

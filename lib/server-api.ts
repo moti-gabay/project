@@ -7,7 +7,7 @@ const API_URL = process.env.API_URL || "http://localhost:3001";
 
 async function apiFetch(path: string): Promise<Response> {
     const cookieStore = await cookies();
-    return fetch(`${API_URL}/api/${path}`, {
+    return fetch(`${API_URL}/api${path}`, {
         headers: { Cookie: cookieStore.toString() }
     })
 }
@@ -42,6 +42,18 @@ export async function getMyTasks(): Promise<Task[]> {
     if (res.status === 401) {
         redirect(`/session-expired?next=/tasks`)
     }
+    if (!res.ok) {
+        throw new Error(`API error ${res.status}`)
+    }
+    return res.json();
+}
+
+export async function getMyTask(id: string): Promise<Task | null> {
+    const res = await apiFetch(`/tasks/${encodeURIComponent(id)}`);
+    if (res.status === 401) {
+        redirect(`/session-expired?next=/tasks/${encodeURIComponent(id)}`)
+    }
+    if(res.status === 404 || res.status === 400) return null;
     if (!res.ok) {
         throw new Error(`API error ${res.status}`)
     }

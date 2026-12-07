@@ -5,12 +5,15 @@ import Filed from '../forms/Filed';
 import SubmitButton from '../forms/SubmitButton';
 import { filedStyle } from '../forms/RegisterForm';
 import { addTask } from '@/lib/task';
+import { useRouter } from 'next/navigation';
 
 
 
 
 
 function AddTaskForm() {
+
+    const router = useRouter()
 
     const { register, handleSubmit, reset } = useForm<NewTask>({
         defaultValues: {
@@ -21,8 +24,7 @@ function AddTaskForm() {
     const onSubmit = async (values: NewTask) => {
         try {
             const res = await addTask(values);
-            console.log(res);
-            
+            router.refresh()
             reset()
         } catch (error) {
             console.log(error)

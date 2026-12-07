@@ -12,5 +12,10 @@ export async function addTask(task: NewTask) {
 }
 
 export async function deleteTask(id: string) {
-    return await api(`/tasks/${id}`, { method: "DELETE", credentials: "include" })
+    return await api(`/tasks/${id}`, { method: "DELETE"})
 }
+
+export function setDone(id: string, done: boolean) {
+    return api<Task>(`/tasks/${id}`, { method: "PUT",body: JSON.stringify(done) })
+}
+
