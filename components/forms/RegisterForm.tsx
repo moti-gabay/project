@@ -6,8 +6,9 @@ import { useForm } from "react-hook-form"
 import { RegisterValues } from '@/types/types';
 import SubmitButton from './SubmitButton';
 import Link from 'next/link';
-import { registerReq } from "../../lib/auth"
-
+import { login, registerReq } from "../../lib/auth"
+import { toast } from "sonner"
+import { useRouter } from 'next/navigation';
 export const filedStyle = "w-full rounded-lg border px-3 py-2"
 function RegisterForm() {
 
@@ -15,11 +16,14 @@ function RegisterForm() {
     const { register, handleSubmit, reset } = useForm<RegisterValues>({
         defaultValues: { name: "", email: "", password: "" }
     })
-
+    const router = useRouter()
     const onSubmit = async (values: RegisterValues) => {
-        console.log(values);
-        const res = await registerReq(values)
+        await registerReq(values)
+        toast('register is seccussefuly')
+        await login(values)
+        router.refresh()
         reset()
+
     }
     return (
         <div className='mx-auto max-w-sm space-y-4 m-3   rounded-lg'>

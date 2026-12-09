@@ -6,6 +6,7 @@ import { Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import ConfirmButton from '../forms/ConfirmButton';
 
 function TaskItem({ task }: { task: Task }) {
     const { title, done, _id } = task;
@@ -48,7 +49,8 @@ function TaskItem({ task }: { task: Task }) {
                 } >
                     {done ? "V" : "X"}
                 </button>
-                <button className='border bg-green-500 p-1 m-1' onClick={() => run(() => deleteTask(_id || ""))}><Trash2 /></button>
+                <ConfirmButton title="Delete this task?" message={`"${task.title}" will be deleted. This can't be undone.`} onConfirm={() => run(() => deleteTask(_id || ""))}><Trash2 /></ConfirmButton>
+                {/* <button className='border bg-green-500 p-1 m-1' onClick={() => run(() => deleteTask(_id || ""))}><Trash2 /></button> */}
             </span>
         </li >
     )

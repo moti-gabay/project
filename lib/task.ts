@@ -16,6 +16,6 @@ export async function deleteTask(id: string) {
 }
 
 export function setDone(id: string, done: boolean) {
-    return api<Task>(`/tasks/${id}`, { method: "PUT",body: JSON.stringify(done) })
+    return api<Task>(`/tasks/${id}`, { method: "PUT",body: JSON.stringify({done}) })
 }
 
