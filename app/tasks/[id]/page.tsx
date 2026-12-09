@@ -1,25 +1,24 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getMyTask, requireUser } from "@/lib/server-api";
 
-import { getMyTask, getMyTasks, requireUser } from '@/lib/server-api'
-import { Metadata } from 'next'
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import React, { Suspense } from 'react'
+export const metadata: Metadata = { title: "Task" };
 
-export const metadata: Metadata = { title: "Task" }
-
-export default function TaskPage({ params }: { params: PageProps<"/tasks/[id]"> }) {
-
+// The same shape as /products/[id], with two differences:
+// no generateStaticParams, and no "use cache". A task belongs to ONE user
+export default function TaskPage({ params }: PageProps<"/tasks/[id]">) {
     return (
-        <div>
-
-            <Link href="/tasks" className='text-sm underline'>My tasks</Link>
-            <Suspense fallback={<p className='text-gray-500'>Loading...</p>}>
+        <main className="mx-auto w-full max-w-xl space-y-4 p-6">
+            <Link href="/tasks" className="text-sm underline">← My tasks</Link>
+            {/* params and cookies are both request data: everything waits inside Suspense */}
+            <Suspense fallback={<p className="text-gray-500">Loading...</p>}>
                 <TaskDetails params={params} />
             </Suspense>
-        </div>
-    )
+        </main>
+    );
 }
-
 
 async function TaskDetails({ params }: { params: PageProps<"/tasks/[id]">["params"] }) {
     const { id } = await params;
@@ -28,10 +27,10 @@ async function TaskDetails({ params }: { params: PageProps<"/tasks/[id]">["param
     if (!task) notFound();
 
     return (
-        <article className='space-y-2 rounded-lg border p-4'>
-            <h1 className='text-xl font-bold'>{task.title}</h1>
-            <p className='text-sm text-grey-500'>{task.done ? "Done" : "Not done yes"}</p>
-            {/* <p>Create {new Date(task.createdAt.toLcolcalDateString("en-GB"))}</p> */}
+        <article className="space-y-2 rounded-lg border p-4">
+            <h1 className="text-2xl font-bold">{task.title}</h1>
+            <p>{task.done ? "Done" : "Not done yet"}</p>
+            <p className="text-sm text-gray-500">Created {new Date(task.createdAt).toLocaleDateString("en-GB")}</p>
         </article>
-    )
+    );
 }
