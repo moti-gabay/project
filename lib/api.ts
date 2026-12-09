@@ -15,7 +15,9 @@ function errorText(body: unknown): string {
     return "Request faild"
 }
 
-const API_URL = "http://localhost:3001"
+// next.config.ts and lib/server-api.ts
+const API_URL = (process.env.API_URL ?? "http://localhost:3001").replace(/\/+$/, "");
+
 
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
     let res: Response;

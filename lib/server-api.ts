@@ -3,7 +3,8 @@ import { Task, User } from "@/types/types";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-const API_URL = process.env.API_URL || "http://localhost:3001";
+// next.config.ts and lib/server-api.ts
+const API_URL = (process.env.API_URL ?? "http://localhost:3001").replace(/\/+$/, "");
 
 async function apiFetch(path: string): Promise<Response> {
     const cookieStore = await cookies();
