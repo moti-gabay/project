@@ -44,7 +44,6 @@ function TaskItem({ task }: { task: Task }) {
                 </Link>
                 <button className='border bg-green-500 p-1 m-1' onClick={() => {
                     run(() => setDone(_id || "", !done))
-                    console.log("setDone clicked");
                 }
                 } >
                     {done ? "V" : "X"}

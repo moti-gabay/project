@@ -19,7 +19,6 @@ function RegisterForm() {
     const onSubmit = async (values: RegisterValues) => {
         console.log(values);
         const res = await registerReq(values)
-        console.log(res);
         reset()
     }
     return (

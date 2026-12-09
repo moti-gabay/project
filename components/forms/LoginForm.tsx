@@ -12,15 +12,15 @@ import SubmitButton from "./SubmitButton"
 
 function LoginForm() {
     const router = useRouter();
-    const { register, handleSubmit, resetField } = useForm<LoginValues>({
+    const { register, handleSubmit, resetField,reset } = useForm<LoginValues>({
         defaultValues: { email: "", password: "" }
     })
 
     async function onSubmit(values: LoginValues) {
-        console.log(values);
         try {
             const res = await login(values);
-            console.log(res);
+            reset()
+            router.refresh()
             router.replace("/tasks")
         } catch (error) {
             console.log(error);
