@@ -1,5 +1,5 @@
 "use server"
-import { Task, User } from "@/types/types";
+import { Page, Task, User } from "@/types/types";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -38,8 +38,16 @@ export async function requireUser(currentPath: string) {
     return user;
 }
 
-export async function getMyTasks(): Promise<Task[]> {
-    const res = await apiFetch("/tasks");
+export async function getMyTasks(query: { page: number; done?: "false" | "true", q?: string }): Promise<Page<Task>> {
+    const params = new URLSearchParams({ page: String(query.page) })
+    if (query.done) {
+        params.set("done", query.done)
+    }
+    if (query.q) {
+        params.set("q", query.q)
+    }
+    const res = await apiFetch(`/tasks?${params}`);
+    
     if (res.status === 401) {
         redirect(`/session-expired?next=/tasks`)
     }
@@ -54,7 +62,7 @@ export async function getMyTask(id: string): Promise<Task | null> {
     if (res.status === 401) {
         redirect(`/session-expired?next=/tasks/${encodeURIComponent(id)}`)
     }
-    if(res.status === 404 || res.status === 400) return null;
+    if (res.status === 404 || res.status === 400) return null;
     if (!res.ok) {
         throw new Error(`API error ${res.status}`)
     }

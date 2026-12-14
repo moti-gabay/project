@@ -17,3 +17,11 @@ export type Task = {
 }
 
 export type NewTask = Pick<Task, "title">;
+
+export type Page<T> = {
+    items: T[];
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+}
