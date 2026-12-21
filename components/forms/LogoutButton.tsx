@@ -3,7 +3,7 @@ import { logout } from '@/lib/auth';
 import { useRouter } from 'next/navigation';
 import React from 'react'
 
-function LogoutButton({children}:any) {
+function LogoutButton({children, className}:any) {
     const router = useRouter();
     async function OnLogout() {
         try {
@@ -15,7 +15,7 @@ function LogoutButton({children}:any) {
     }
 
     return (
-        <button onClick={OnLogout}>{children}</button>
+        <button onClick={OnLogout} className={className}>{children}</button>
     )
 }
 
