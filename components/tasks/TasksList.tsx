@@ -21,7 +21,7 @@ async function TasksList() {
                     {items.map(t => <TaskItem key={t._id} task={t} />)}
                 </ul>
             )}
-            <Pageination  pathname="/tasks" totalPages={totalPages} />
+            <Pageination  pathname="/tasks" params={{}} page={1} total={total} totalPages={totalPages} />
         </div>
     )
 }
