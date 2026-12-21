@@ -20,11 +20,10 @@ async function Header() {
                         <span className="grid size-7 place-items-center rounded-lg bg-indigo-600 text-sm text-white">✓</span>
                         משימות
                     </Link>
-                    {user && (
-                        <nav className="flex gap-1 text-sm">
-                            <NavLink href="/tasks">המשימות שלי</NavLink>
-                        </nav>
-                    )}
+                    <nav className="flex gap-1 text-sm">
+                        {user && <NavLink href="/tasks">המשימות שלי</NavLink>}
+                        <NavLink href="/about">אודות</NavLink>
+                    </nav>
                 </div>
                 {user ? (
                     <div className="flex items-center gap-2 text-sm">
