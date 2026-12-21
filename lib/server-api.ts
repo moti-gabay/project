@@ -31,7 +31,7 @@ export async function getCurrnetUser(): Promise<User | null> {
 
 
 export async function requireUser(currentPath: string) {
-    const user = getCurrnetUser();
+    const user = await getCurrnetUser();
     if (!user) {
         redirect(`/session-expired?next=${encodeURIComponent(currentPath)}`)
     }
