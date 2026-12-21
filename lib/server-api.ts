@@ -1,4 +1,4 @@
-"use server"
+import "server-only"
 import { Page, Task, User } from "@/types/types";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
