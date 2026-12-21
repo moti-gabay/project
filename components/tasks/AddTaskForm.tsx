@@ -15,7 +15,7 @@ function AddTaskForm() {
 
     const router = useRouter()
 
-    const { register, handleSubmit, reset } = useForm<NewTask>({
+    const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<NewTask>({
         defaultValues: {
             title: ""
         }
@@ -40,7 +40,7 @@ function AddTaskForm() {
             <form onSubmit={handleSubmit(onSubmit)}>
 
                 <Filed {...register("title")} style={filedStyle} name="title" label='title' />
-                <SubmitButton >Add Task</SubmitButton>
+                <SubmitButton pending={isSubmitting}>Add Task</SubmitButton>
             </form>
         </div>
     )

@@ -13,7 +13,7 @@ export const filedStyle = "w-full rounded-lg border px-3 py-2"
 function RegisterForm() {
 
 
-    const { register, handleSubmit, reset } = useForm<RegisterValues>({
+    const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<RegisterValues>({
         defaultValues: { name: "", email: "", password: "" }
     })
     const router = useRouter()
@@ -29,16 +29,16 @@ function RegisterForm() {
         <div className='mx-auto max-w-sm space-y-4 m-3   rounded-lg'>
             <h1 className='mx-auto w-[20%] font-bold'>Register</h1>
 
-            <form className='space-y-3' onSubmit={handleSubmit(onSubmit)}>
+            <form noValidate className='space-y-3' onSubmit={handleSubmit(onSubmit)}>
 
                 <Filed {...register('name')} label='Name' name='name' style={filedStyle} />
 
-                <Filed {...register('email')} label='Email' name='email' style={filedStyle} />
+                <Filed {...register('email')} type='email' label='Email' name='email' style={filedStyle} />
 
                 <Filed {...register("password")} type='password' label='Password' name='password' style={filedStyle} />
 
 
-                <SubmitButton>send</SubmitButton>
+                <SubmitButton pending={isSubmitting}>send</SubmitButton>
 
                 <Link href={"/login"}>to Login </Link>
 

@@ -12,7 +12,7 @@ import SubmitButton from "./SubmitButton"
 
 function LoginForm() {
     const router = useRouter();
-    const { register, handleSubmit, resetField,reset } = useForm<LoginValues>({
+    const { register, handleSubmit, resetField,reset, formState: { isSubmitting } } = useForm<LoginValues>({
         defaultValues: { email: "", password: "" }
     })
 
@@ -28,15 +28,18 @@ function LoginForm() {
     }
 
     return (
-        <div>
-            <h2 className="mx-auto w-[20%] font-bold">Login</h2>
-            <form onSubmit={handleSubmit(onSubmit)} >
-                <Filed {...register('email')} label="Email" name="email" style="w-full rounded-lg border px-3 py-2" />
-                <Filed type="password" {...register('password')} label="Password" name="password" style="w-full rounded-lg border px-3 py-2" />
-                <SubmitButton>Send</SubmitButton>
-            </form>
-            <Link href={"/register"}>to Register</Link>
-        </div>
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div>
+                <h1 className="text-2xl font-bold">התחברות</h1>
+                <p className="mt-1 text-sm text-gray-500">ברוכים השבים. התחברו כדי לראות את המשימות שלכם.</p>
+            </div>
+            <Filed {...register('email')} type="email" label="אימייל" name="email" placeholder="you@example.com" dir="ltr" style="text-right" />
+            <Filed type="password" {...register('password')} label="סיסמה" name="password" />
+            <SubmitButton pending={isSubmitting}>התחברות</SubmitButton>
+            <p className="text-center text-sm text-gray-500">
+                אין לכם חשבון? <Link href={"/register"} className="font-medium text-indigo-700 hover:underline">להרשמה</Link>
+            </p>
+        </form>
     )
 }
 
