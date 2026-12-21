@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import ConfirmButton from '../forms/ConfirmButton';
+import { toast } from 'sonner';
 
 // Fixed locale + time zone: server render and hydration produce the same string
 const dateFormat = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem' });
@@ -15,23 +16,21 @@ function TaskItem({ task }: { task: Task }) {
     const { title, done, _id } = task;
     const router = useRouter();
     const [pending, setPending] = useState(false)
-    const [error, setError] = useState("")
     async function run(action: () => Promise<unknown>) {
         setPending(true)
-        setError("")
         try {
             await action()
             router.refresh()
         } catch (error) {
             if (error instanceof ApiError && error.status === 401) {
-                router.push("/session-expierd?next=/tasks");
+                router.push("/session-expired?next=/tasks");
                 return;
             }
             if (error instanceof ApiError && error.status === 404) {
                 router.refresh()
                 return;
             }
-            setError(error instanceof ApiError ? error.message : "Something went wrong")
+            toast.error(error instanceof ApiError ? error.message : "משהו השתבש")
 
         } finally {
             setPending(false)
