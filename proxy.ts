@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const PROTECTED = ["/tasks"];
+const PROTECTED = ["/tasks", "/addTask"];
 
 const AUTH_PAGES = ["/login", "/register"];
 
