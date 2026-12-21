@@ -41,3 +41,5 @@ yarn-error.log*
 next-env.d.ts
 BUGS.md
 BUGS.he.md
+# Windows download markers (also the WSL-mangled variant)
+*Zone.Identifier

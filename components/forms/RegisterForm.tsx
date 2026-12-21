@@ -9,41 +9,44 @@ import Link from 'next/link';
 import { login, registerReq } from "../../lib/auth"
 import { toast } from "sonner"
 import { useRouter } from 'next/navigation';
-export const filedStyle = "w-full rounded-lg border px-3 py-2"
+import { emailRules, nameRules, passwordRules } from '@/lib/validation';
 function RegisterForm() {
 
 
-    const { register, handleSubmit, reset } = useForm<RegisterValues>({
+    const { register, handleSubmit, reset, formState: { isSubmitting, errors } } = useForm<RegisterValues>({
         defaultValues: { name: "", email: "", password: "" }
     })
     const router = useRouter()
     const onSubmit = async (values: RegisterValues) => {
         await registerReq(values)
-        toast('register is seccussefuly')
+        toast('ההרשמה הצליחה')
         await login(values)
         router.refresh()
         reset()
 
     }
     return (
-        <div className='mx-auto max-w-sm space-y-4 m-3   rounded-lg'>
-            <h1 className='mx-auto w-[20%] font-bold'>Register</h1>
+        <form noValidate className='space-y-4' onSubmit={handleSubmit(onSubmit)}>
+            <div>
+                <h1 className='text-2xl font-bold'>הרשמה</h1>
+                <p className='mt-1 text-sm text-gray-500'>יוצרים חשבון ומתחילים להוסיף משימות.</p>
+            </div>
 
-            <form className='space-y-3' onSubmit={handleSubmit(onSubmit)}>
+            <Filed {...register('name', nameRules)} error={errors.name?.message} label='שם מלא' name='name' placeholder='דנה לוי' />
 
-                <Filed {...register('name')} label='Name' name='name' style={filedStyle} />
+            <Filed {...register('email', emailRules)} error={errors.email?.message} type='email' label='אימייל' name='email' placeholder='you@example.com' dir='ltr' style='text-right' />
 
-                <Filed {...register('email')} label='Email' name='email' style={filedStyle} />
+            <div>
+                <Filed {...register("password", passwordRules)} error={errors.password?.message} type='password' label='סיסמה' name='password' />
+                <span className='mt-1 block text-xs text-gray-400'>לפחות 6 תווים</span>
+            </div>
 
-                <Filed {...register("password")} type='password' label='Password' name='password' style={filedStyle} />
+            <SubmitButton pending={isSubmitting}>יצירת חשבון</SubmitButton>
 
-
-                <SubmitButton>send</SubmitButton>
-
-                <Link href={"/login"}>to Login </Link>
-
-            </form>
-        </div>
+            <p className='text-center text-sm text-gray-500'>
+                כבר רשומים? <Link href={"/login"} className='font-medium text-indigo-700 hover:underline'>להתחברות</Link>
+            </p>
+        </form>
     )
 }
 

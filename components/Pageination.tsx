@@ -5,6 +5,7 @@ type Props = {
     pathname: string;
     params: Record<string, string | undefined>;
     page: number;
+    total: number;
     totalPages: number;
 }
 

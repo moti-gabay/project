@@ -1,9 +1,13 @@
-import React from 'react'
+import type { ReactNode } from 'react'
+import Button from '../ui/Button'
 
-export default function SubmitButton({ children, onClick, type }: any) {
+type Props = {
+  children: ReactNode;
+  pending?: boolean;
+}
+
+export default function SubmitButton({ children, pending }: Props) {
   return (
-    <div>
-      <button style={{ background: "var(--primery-color)", color: "white" }} type={type} onClick={onClick} className='border border-black rounded-lg w-full my-3'>{children}</button>
-    </div>
+    <Button disabled={pending} className='w-full'>{children}</Button>
   )
 }

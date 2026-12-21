@@ -1,4 +1,4 @@
-"use server"
+import "server-only"
 import { Page, Task, User } from "@/types/types";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -31,7 +31,7 @@ export async function getCurrnetUser(): Promise<User | null> {
 
 
 export async function requireUser(currentPath: string) {
-    const user = getCurrnetUser();
+    const user = await getCurrnetUser();
     if (!user) {
         redirect(`/session-expired?next=${encodeURIComponent(currentPath)}`)
     }
