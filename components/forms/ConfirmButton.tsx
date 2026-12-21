@@ -14,7 +14,7 @@ type Props = {
 
 // A button that asks first. Uses the browser's own <dialog>:
 // showModal() blocks the page, Esc closes it, and focus stays inside. No library needed.
-export default function ConfirmButton({ children, title, message, confirmLabel = "Delete", onConfirm, disabled, className }: Props) {
+export default function ConfirmButton({ children, title, message, confirmLabel = "מחיקה", onConfirm, disabled, className }: Props) {
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     function open() {
@@ -43,7 +43,7 @@ export default function ConfirmButton({ children, title, message, confirmLabel =
                     <p className="text-gray-600">{message}</p>
                     <div className="flex justify-end gap-2">
                         {/* autoFocus on the safe choice: Enter does not delete by accident */}
-                        <button value="cancel" autoFocus className="rounded-lg border px-4 py-2">Cancel</button>
+                        <button value="cancel" autoFocus className="rounded-lg border px-4 py-2">ביטול</button>
                         <button value="confirm" className="rounded-lg bg-red-600 px-4 py-2 text-white">{confirmLabel}</button>
                     </div>
                 </form>

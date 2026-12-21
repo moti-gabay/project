@@ -1,11 +1,12 @@
 'use client';
 import { NewTask } from '@/types/types';
 import { useForm } from "react-hook-form";
-import Filed from '../forms/Filed';
-import SubmitButton from '../forms/SubmitButton';
-import { filedStyle } from '../forms/RegisterForm';
 import { addTask } from '@/lib/task';
 import { useRouter } from 'next/navigation';
+import { Plus } from 'lucide-react';
+import Card from '../ui/Card';
+import Input from '../ui/Input';
+import Button from '../ui/Button';
 
 
 
@@ -35,14 +36,12 @@ function AddTaskForm() {
 
 
     return (
-        <div className='w-[80%] mx-auto'>
-            <h1 className='mx-auto w-[20%]'>Add New Task</h1>
-            <form onSubmit={handleSubmit(onSubmit)}>
-
-                <Filed {...register("title")} style={filedStyle} name="title" label='title' />
-                <SubmitButton pending={isSubmitting}>Add Task</SubmitButton>
+        <Card className='p-3'>
+            <form onSubmit={handleSubmit(onSubmit)} className='flex gap-2'>
+                <Input {...register("title")} placeholder='מה צריך לעשות?' aria-label='משימה חדשה' className='min-w-0 flex-1' />
+                <Button size='sm' disabled={isSubmitting}><Plus className='size-4' aria-hidden />הוספה</Button>
             </form>
-        </div>
+        </Card>
     )
 }
 

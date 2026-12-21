@@ -10,7 +10,6 @@ import { login, registerReq } from "../../lib/auth"
 import { toast } from "sonner"
 import { useRouter } from 'next/navigation';
 import { emailRules, nameRules, passwordRules } from '@/lib/validation';
-export const filedStyle = "w-full rounded-lg border px-3 py-2"
 function RegisterForm() {
 
 

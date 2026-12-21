@@ -3,9 +3,11 @@ import { Suspense } from 'react'
 
 function Taskspage() {
    return (
-      <Suspense fallback={<p className='text-grey-500 ms-3'>Loading...</p>}>
-         <TasksList />
-      </Suspense>
+      <main className='mx-auto w-full max-w-2xl space-y-4 px-4 py-8'>
+         <Suspense fallback={<p className='text-gray-500'>טוען...</p>}>
+            <TasksList />
+         </Suspense>
+      </main>
    )
 }
 
