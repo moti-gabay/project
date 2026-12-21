@@ -9,7 +9,7 @@ async function Header() {
 
         <div>
 
-            <nav style={{ background: `var(--primery-color)`, color: "white" }} className="algin-center bold flex gap-4 border-b p-4 w-full ">
+            <nav className="algin-center bold flex gap-4 border-b p-4 w-full bg-indigo-600 text-white">
                 <Link href="/about">About</Link>
                 {user ? (
                     <>

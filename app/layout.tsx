@@ -1,10 +1,6 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
-import Link from "next/link";
-import LogoutButton from "@/components/forms/LogoutButton";
-import { Suspense } from "react";
-import Header from "@/components/Header";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
@@ -16,10 +12,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html
-      lang="en"
+      lang="he"
+      dir="rtl"
       className={` h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col ">
+      <body className="min-h-full flex flex-col bg-gray-50 text-gray-900">
         <Toaster
           position="bottom-right"
           theme="dark"
@@ -33,9 +30,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               cancelButton: "text-zinc-400 hover:text-zinc-200 text-xs",
             },
           }} />
-        <Suspense>
-          <Header />
-        </Suspense>
         {children}
       </body>
     </html>
